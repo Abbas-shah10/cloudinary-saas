@@ -1,40 +1,19 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-const isPublicRoute = createRouteMatcher([
-  "/sign-in",
-  "/sign-up",
-  "/",
-  "/home",
-]);
-
-const isPublicApiRoute = createRouteMatcher(["/api/videos"]);
-
-export default clerkMiddleware((auth, req) => {
-  const { userId } = auth();
+export default clerkMiddleware(async (auth, req) => {
+  const { userId } = await auth();
   const currentUrl = new URL(req.url);
+  const pathname = currentUrl.pathname;
 
-  const isAccessingDashboard = currentUrl.pathname === "/home";
-
-  const isApiRequest = currentUrl.pathname.startsWith("/api");
-
-  if (userId && isPublicRoute(req) && !isAccessingDashboard) {
+  // Performance/UX optimization: Redirect logged-in users away from auth pages
+  const isAuthPage =
+    pathname === "/sign-in" || pathname === "/sign-up" || pathname === "/";
+  if (userId && isAuthPage) {
     return NextResponse.redirect(new URL("/home", req.url));
   }
 
-  // not logged in
-  if (!userId) {
-    if (!isPublicApiRoute(req) && !isPublicApiRoute(req)) {
-      return NextResponse.redirect(new URL("/sign-in", req.url));
-    }
-
-    // if the request is for a protected API and the user is not logged in
-    if (isApiRequest && !isPublicApiRoute(req)) {
-      return NextResponse.redirect(new URL("/sign-in", req.url));
-    }
-
-    return NextResponse.next();
-  }
+  return NextResponse.next();
 });
 
 export const config = {
