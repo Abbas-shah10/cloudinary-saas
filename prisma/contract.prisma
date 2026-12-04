@@ -1,13 +1,8 @@
-datasource db {
-  provider = "postgresql"
-}
+// use prisma-8
 
-generator client {
-  provider = "prisma-client-js"
-}
 
 model Video{
-  id  String @id @default(cuid())
+  id  String @id @onCreate(uuid())
   title String
   description String?
   publicId String
@@ -15,5 +10,5 @@ model Video{
   compressedSize String
   duration String
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @onUpdate(now())
 }
