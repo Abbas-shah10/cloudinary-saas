@@ -10,4 +10,8 @@ export default definePrismaConfig({
       connection: process.env["DIRECT_URL"]!,
     },
   }),
+  skills: {
+    agents: [],
+    check: false,
+  },
 });
