@@ -1,0 +1,59 @@
+[
+  {
+    "id": "alterType.Video.duration",
+    "label": "Alter type of \"Video\".\"duration\" to float8",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "duration",
+        "table": "Video"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"duration\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Video",
+          "duration"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"duration\" on \"Video\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"duration\" to float8",
+        "sql": "ALTER TABLE \"public\".\"Video\" ALTER COLUMN \"duration\" TYPE float8 USING CAST(\"duration\" AS double precision)",
+        "meta": {
+          "convertedColumn": {
+            "table": "Video",
+            "column": "duration",
+            "by": "conversion"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"duration\" has type \"double precision\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Video",
+          "duration",
+          "double precision"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  }
+]

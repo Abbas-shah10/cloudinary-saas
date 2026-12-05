@@ -42,7 +42,7 @@
               "duration": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
+                  "codecId": "pg/float8@1",
                   "kind": "scalar"
                 }
               },
@@ -154,8 +154,8 @@
                   "nullable": true
                 },
                 "duration": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
                   "nullable": false
                 },
                 "id": {
@@ -202,7 +202,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "2792f25bd4f4379a7309c9c35d1860f2551ce2168242f7e0991290e6bb4434a1"
+    "storageHash": "70a5b7e4001d2066c22eb422a9073b06ba4004eeebbdd873be94ea01a5b3fab1"
   },
   "execution": {
     "executionHash": "08febd78f43204fe02bf9324d7758769c69264f2c66bd5b895e517440729b246",
