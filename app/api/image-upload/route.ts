@@ -17,9 +17,9 @@ interface CloudinaryUploadResult {
 export async function POST(request: NextRequest) {
   const { userId } = await auth();
 
-  if (!userId) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 404 });
-  }
+  // if (!userId) {
+  //   return NextResponse.json({ error: "Unauthorized" }, { status: 404 });
+  // }
 
   try {
     const formData = await request.formData();

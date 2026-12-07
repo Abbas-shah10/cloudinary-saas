@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { CldImage } from "next-cloudinary";
 
 const socialFormats = {
@@ -16,7 +16,7 @@ const socialFormats = {
 
 type SocialFormat = keyof typeof socialFormats;
 
-export const SocialShare = () => {
+const SocialShare = () => {
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [selectedFormat, setSelectedFormat] = useState<SocialFormat>(
     "Instagram Square (1:1)",
@@ -26,9 +26,7 @@ export const SocialShare = () => {
   const imageRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    if (uploadedImage) {
-      setIsTransforming(true);
-    }
+    setIsTransforming(true);
   }, [uploadedImage, selectedFormat]);
 
   const handleDownload = () => {
@@ -65,7 +63,8 @@ export const SocialShare = () => {
 
       if (!response.ok) throw new Error("Failed to upload image");
       const data = await response.json();
-      setUploadedImage(data.public_id);
+      setIsTransforming(true);
+      setUploadedImage(data.publicId);
     } catch (error) {
       console.log(error);
       alert("Failed to upload image");
@@ -110,13 +109,14 @@ export const SocialShare = () => {
               <select
                 id="social-format"
                 value={selectedFormat}
-                onChange={(event) =>
-                  setSelectedFormat(event.target.value as SocialFormat)
-                }
-                className="w-full rounded-lg border border-gray-300 bg-white p-3"
+                onChange={(event) => {
+                  setIsTransforming(true);
+                  setSelectedFormat(event.target.value as SocialFormat);
+                }}
+                className="w-full rounded-lg border border-gray-300  p-3"
               >
                 {Object.entries(socialFormats).map(([format, dimensions]) => (
-                  <option key={format} value={format}>
+                  <option className="bg-black" key={format} value={format}>
                     {format} — {dimensions.width} × {dimensions.height}
                   </option>
                 ))}
@@ -141,25 +141,27 @@ export const SocialShare = () => {
           >
             {uploadedImage ? (
               <div className="w-full text-center">
-                <div className="relative mx-auto max-h-[28rem] overflow-hidden rounded-lg">
+                <div
+                  className="relative mx-auto flex w-full max-w-[32rem] items-center justify-center overflow-hidden rounded-lg"
+                  style={{
+                    aspectRatio: socialFormats[selectedFormat].aspectRatio,
+                  }}
+                >
                   <CldImage
                     key={`${uploadedImage}-${selectedFormat}`}
                     src={uploadedImage}
                     width={socialFormats[selectedFormat].width}
                     height={socialFormats[selectedFormat].height}
+                    sizes="(max-width: 768px) 100vw, 448px"
                     crop="fill"
                     gravity="auto"
                     alt={`Preview for ${selectedFormat}`}
                     onLoad={() => setIsTransforming(false)}
                     onError={() => setIsTransforming(false)}
-                    className="h-auto max-h-[28rem] w-full object-contain"
+                    className="block h-full w-full object-contain"
                     ref={imageRef}
                   />
                 </div>
-                <p className="mt-3 text-sm text-gray-600">
-                  {selectedFormat} · {socialFormats[selectedFormat].width} ×{" "}
-                  {socialFormats[selectedFormat].height}
-                </p>
               </div>
             ) : (
               <p className="text-center text-gray-500">
@@ -172,3 +174,5 @@ export const SocialShare = () => {
     </div>
   );
 };
+
+export default SocialShare;
