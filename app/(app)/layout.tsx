@@ -47,20 +47,7 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
             className="mb-10 flex items-center gap-3 px-2"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-950/40">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                className="h-5 w-5"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinejoin="round"
-                />
-                <path d="m9 10 6 3-6 3v-6Z" fill="currentColor" />
-              </svg>
+              <ImageIcon className="h-5 w-5" />
             </span>
             <span className="text-lg font-semibold tracking-tight">
               Cloudinary<span className="text-violet-400">+</span>
