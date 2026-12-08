@@ -19,14 +19,14 @@ const sidebarItems = [
     icon: LayoutDashboardIcon,
   },
   {
+    href: "/social-share",
+    label: "Social Share",
+    icon: ImageIcon,
+  },
+  {
     href: "/video-upload",
     label: "Video Upload",
     icon: UploadIcon,
-  },
-  {
-    href: "/image-upload",
-    label: "Image upload",
-    icon: ImageIcon,
   },
 ];
 
@@ -56,7 +56,7 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
       <div className="relative mx-auto flex h-full min-h-0 max-w-[1600px]">
         <aside className="hidden h-full w-64 shrink-0 border-r border-white/8 bg-zinc-950/60 p-5 backdrop-blur-xl md:flex md:flex-col">
           <Link
-            href="/video-share"
+            href="/social-share"
             className="mb-10 flex items-center gap-3 px-2"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-950/40">
@@ -89,13 +89,19 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="mt-auto rounded-2xl border border-white/8 bg-linear-to-br from-white/6 to-transparent p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.7)]" />
-              Your workspace
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/6 text-xs font-semibold uppercase text-violet-200">
+                {initials}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-zinc-200">
+                  {user?.fullName ?? "Workspace account"}
+                </p>
+                <p className="truncate text-xs text-zinc-500">
+                  {user?.emailAddresses[0]?.emailAddress ?? "Manage your media"}
+                </p>
+              </div>
             </div>
-            <p className="text-xs leading-5 text-zinc-500">
-              Your media tools, all in one place.
-            </p>
           </div>
         </aside>
 
