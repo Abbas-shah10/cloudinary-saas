@@ -11,8 +11,8 @@ export default clerkMiddleware(async (auth, req) => {
   const isPrivate = privateUrl.some((route) => pathname.startsWith(route));
 
   // Performance/UX optimization: Redirect logged-in users away from auth pages
-  const isAuthPage =
-    pathname === "/sign-in" || pathname === "/sign-up" || pathname === "/";
+  const isAuthPage = pathname === "/sign-in" || pathname === "/sign-up";
+
   if (userId && isAuthPage) {
     return NextResponse.redirect(new URL("/home", req.url));
   }
