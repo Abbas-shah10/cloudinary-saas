@@ -1,15 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useClerk, useUser } from "@clerk/nextjs";
 
 import {
   LogOutIcon,
-  MenuIcon,
   LayoutDashboardIcon,
-  Share2Icon,
   UploadIcon,
   ImageIcon,
 } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const sidebarItems = [
   {
@@ -30,6 +31,18 @@ const sidebarItems = [
 ];
 
 export default function LayoutPage({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const { signOut } = useClerk();
+  const { user } = useUser();
+  const initials =
+    [user?.firstName?.[0], user?.lastName?.[0]].filter(Boolean).join("") ||
+    user?.emailAddresses[0]?.emailAddress[0]?.toUpperCase() ||
+    "WS";
+
+  const handleSignOut = async () => {
+    await signOut({ redirectUrl: "/" });
+  };
+
   return (
     <div className="h-dvh overflow-hidden bg-[#09090b] text-zinc-100">
       <div
@@ -62,9 +75,12 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-white/6 hover:text-white"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/6 hover:text-white ${pathname === item.href ? "bg-white/8 text-white" : "text-zinc-400"}`}
               >
-                <span className="text-zinc-500 transition group-hover:text-violet-300">
+                <span
+                  className={`transition group-hover:text-violet-300 ${pathname === item.href ? "text-violet-300" : "text-zinc-500"}`}
+                >
                   <item.icon className="h-4 w-4" />
                 </span>
                 {item.label}
@@ -105,7 +121,8 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
                     href={item.href}
                     aria-label={item.label}
                     title={item.label}
-                    className="rounded-lg p-2 text-zinc-400 transition hover:bg-white/6 hover:text-white"
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={`rounded-lg p-2 transition hover:bg-white/6 hover:text-white ${pathname === item.href ? "bg-white/8 text-violet-300" : "text-zinc-400"}`}
                   >
                     <item.icon className="h-5 w-5" />
                   </Link>
@@ -119,8 +136,27 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
                   Upload, share, and manage your media
                 </p>
               </div>
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/6 text-xs font-semibold text-violet-200">
-                WS
+              <div className="flex items-center gap-3">
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/6 text-xs font-semibold uppercase text-violet-200"
+                  aria-label={user?.fullName ?? "Workspace account"}
+                  title={
+                    user?.fullName ??
+                    user?.emailAddresses[0]?.emailAddress ??
+                    "Workspace account"
+                  }
+                >
+                  {initials}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-400 transition hover:bg-white/6 hover:text-white"
+                  aria-label="Sign out"
+                >
+                  <LogOutIcon className="h-4 w-4" />
+                  <span className="hidden sm:inline">Sign out</span>
+                </button>
               </div>
             </div>
           </header>
