@@ -103,12 +103,12 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
       </div>
 
       <div className="relative mx-auto flex h-full min-h-0 max-w-[1600px]">
-        <aside className="hidden h-full w-64 shrink-0 border-r border-white/[0.08] bg-zinc-950/60 p-5 backdrop-blur-xl md:flex md:flex-col">
+        <aside className="hidden h-full w-64 shrink-0 border-r border-white/8 bg-zinc-950/60 p-5 backdrop-blur-xl md:flex md:flex-col">
           <Link
             href="/video-share"
             className="mb-10 flex items-center gap-3 px-2"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-950/40">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-950/40">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -137,7 +137,7 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
+                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-white/6 hover:text-white"
               >
                 <span className="text-zinc-500 transition group-hover:text-violet-300">
                   {item.icon}
