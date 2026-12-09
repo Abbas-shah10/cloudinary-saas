@@ -40,7 +40,7 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
     "WS";
 
   const handleSignOut = async () => {
-    await signOut({ redirectUrl: "/" });
+    await signOut({ redirectUrl: "/sign-in" });
   };
 
   return (
@@ -154,15 +154,21 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
                 >
                   {initials}
                 </div>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-400 transition hover:bg-white/6 hover:text-white"
-                  aria-label="Sign out"
-                >
-                  <LogOutIcon className="h-4 w-4" />
-                  <span className="hidden sm:inline">Sign out</span>
-                </button>
+                {user ? (
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-400 transition hover:bg-white/6 hover:text-white"
+                    aria-label="Sign out"
+                  >
+                    <LogOutIcon className="h-4 w-4" />
+                    <span className="hidden sm:inline">Sign out</span>
+                  </button>
+                ) : (
+                  <Link href="/sign-in">
+                    <button>SIgn In</button>
+                  </Link>
+                )}
               </div>
             </div>
           </header>
