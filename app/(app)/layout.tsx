@@ -165,8 +165,11 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
                     <span className="hidden sm:inline">Sign out</span>
                   </button>
                 ) : (
-                  <Link href="/sign-in">
-                    <button>SIgn In</button>
+                  <Link
+                    href="/sign-in"
+                    className="rounded-lg border border-violet-400/20 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-200 transition hover:border-violet-300/40 hover:bg-violet-500/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+                  >
+                    Sign in
                   </Link>
                 )}
               </div>
