@@ -97,6 +97,8 @@ const VideoCard = ({ video, onDownload }: VideoCardProps) => {
           ) : (
             <Image
               src={getThumbnailUrl(video.publicId)}
+              width={400}
+              height={225}
               alt={video.title}
               className="w-full h-full object-cover"
             />
