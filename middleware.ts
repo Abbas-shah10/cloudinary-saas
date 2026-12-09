@@ -13,6 +13,10 @@ export default clerkMiddleware(async (auth, req) => {
   // Performance/UX optimization: Redirect logged-in users away from auth pages
   const isAuthPage = pathname === "/sign-in" || pathname === "/sign-up";
 
+  if (pathname === "/") {
+    return NextResponse.redirect(new URL("/home", req.url));
+  }
+
   if (userId && isAuthPage) {
     return NextResponse.redirect(new URL("/home", req.url));
   }
@@ -28,6 +32,7 @@ export const config = {
   matcher: [
     "/((?!_next/static|_next/image|favicon.ico).*)",
     "/(api|trpc)/(.*)",
+    "/",
     "/social-share",
     "/video-upload",
   ],
