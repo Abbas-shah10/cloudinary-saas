@@ -5,7 +5,7 @@ import { db } from "@/prisma/db";
 
 // configuration
 cloudinary.config({
-  cloud_name: process.env.NEXT_CLOUDINARY_CLOUD_NAME,
+  cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
@@ -51,11 +51,13 @@ export async function POST(request: NextRequest) {
 
     const result = await new Promise<CloudinaryUploadResult>(
       (resolve, reject) => {
-        const uploadStream = cloudinary.uploader.upload_stream(
+        const uploadStream = cloudinary.uploader.upload_chunked_stream(
           {
             resource_type: "video",
             folder: "video-uploads",
+            chunk_size: 20000000,
             transformation: [{ quality: "auto", fetch_format: "mp4" }],
+            eager_async: true,
           },
           (error, result) => {
             if (error) reject(error);
