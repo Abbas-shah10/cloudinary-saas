@@ -34,10 +34,10 @@ const VideoUpload = () => {
       const response = await axios.post("/api/video-upload", formData);
 
       if (response.status === 200) {
-        router.push(`/video/${response.data.videoId}`);
+        router.push("/home");
       }
-    } catch (error) {
-      console.error("Error uploading video:", error);
+    } catch (error: any) {
+      console.error("Error uploading video:", error?.message);
     } finally {
       setIsUploading(false);
     }
