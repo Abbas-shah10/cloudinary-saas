@@ -168,7 +168,9 @@ export default function LayoutPage({ children }: { children: ReactNode }) {
             </div>
           </header>
 
-          <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-8 sm:px-8 sm:py-10">
+          <main
+            className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-8 sm:px-8 sm:py-10 ${pathname === "/home" ? "bg-zinc-800" : ""}`}
+          >
             <div className="mx-auto w-full max-w-6xl">{children}</div>
           </main>
         </div>
