@@ -44,11 +44,7 @@ const VideoUpload = () => {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-950 px-4 py-12 text-white sm:px-6 lg:px-8">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-900/30 via-slate-950 to-slate-950" />
-      <div className="pointer-events-none absolute -left-32 top-48 h-72 w-72 rounded-full bg-fuchsia-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
-
+    <main className="relative min-h-screen overflow-hidden bg-[#111113] px-4 py-12 text-white sm:px-6 lg:px-8">
       <section className="relative mx-auto max-w-3xl">
         <div className="mb-8 text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-violet-200 shadow-[0_0_24px_rgba(139,92,246,0.12)]">

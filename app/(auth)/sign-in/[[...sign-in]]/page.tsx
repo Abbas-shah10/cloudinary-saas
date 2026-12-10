@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 export default function Page() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-950">
+    <div className="flex min-h-screen items-center justify-center bg-[#111113]">
       <Suspense
         fallback={
           <div className="text-zinc-400 text-sm animate-pulse">
