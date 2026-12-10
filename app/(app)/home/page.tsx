@@ -32,13 +32,50 @@ const Home = () => {
   }, [fetchVideos]);
 
   const handleDownload = useCallback(async (url: string, title: string) => {
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", title);
-    link.setAttribute("target", "_blank");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    try {
+      if (!url) {
+        throw new Error("Video URL is missing.");
+      }
+
+      // publicId is used by Cloudinary, but download must use an absolute URL.
+      const normalizedUrl = /^https?:\/\//i.test(url)
+        ? url
+        : `https://res.cloudinary.com/${url}`;
+
+      const response = await fetch(normalizedUrl, { mode: "cors" });
+
+      if (!response.ok) {
+        throw new Error(
+          response.status === 404
+            ? "File not ready or not found on the server yet."
+            : `Failed to fetch file: ${response.statusText}`,
+        );
+      }
+
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+
+      const safeTitle = title?.trim() || "video";
+      const filename = /\.[a-z0-9]+$/i.test(safeTitle)
+        ? safeTitle
+        : `${safeTitle}.mp4`;
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = filename;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // Revoking immediately can cancel downloads in some browsers.
+      window.setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
+    } catch (error) {
+      console.error("Download execution interrupted:", error);
+      alert(
+        "Could not download file. It may still be generating or blocked by security policies.",
+      );
+    }
   }, []);
 
   if (loading) {
