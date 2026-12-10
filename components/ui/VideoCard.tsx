@@ -37,6 +37,10 @@ const VideoCard = ({ video, onDownload }: VideoCardProps) => {
       src: publicId,
       width: 1920,
       height: 1080,
+      crop: "limit",
+      format: "auto",
+      quality: "auto:eco",
+      rawTransformations: ["c_limit,w_1920,h_1080/f_auto/q_auto:eco"],
     });
   }, []);
 
@@ -68,7 +72,9 @@ const VideoCard = ({ video, onDownload }: VideoCardProps) => {
   };
 
   const compressionPercentage = Math.round(
-    1 - (Number(video.compressedSize) / Number(video.originalSize)) * 100,
+    ((Number(video.originalSize) - Number(video.compressedSize)) /
+      Number(video.originalSize)) *
+      100,
   );
 
   return (
