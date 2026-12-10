@@ -79,7 +79,7 @@ const VideoCard = ({ video, onDownload }: VideoCardProps) => {
   return (
     <div>
       <div
-        className="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300"
+        className="card border border-zinc-700/70 bg-zinc-900 text-zinc-100 shadow-xl transition-all duration-300 hover:shadow-2xl"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
@@ -108,17 +108,17 @@ const VideoCard = ({ video, onDownload }: VideoCardProps) => {
               className="w-full h-full object-cover"
             />
           )}
-          <div className="absolute bottom-2 right-2 bg-base-100 bg-opacity-70 px-2 py-1 rounded-lg text-sm flex items-center">
+          <div className="absolute bottom-2 right-2 flex items-center rounded-lg bg-zinc-900/90 px-2 py-1 text-sm text-zinc-100">
             <Clock size={16} className="mr-1" />
             {formatDuration(video.duration)}
           </div>
         </figure>
         <div className="card-body p-4">
           <h2 className="card-title text-lg font-bold">{video.title}</h2>
-          <p className="text-sm text-base-content opacity-70 mb-4">
+          <p className="mb-4 text-sm text-zinc-400">
             {video.description}
           </p>
-          <p className="text-sm text-base-content opacity-70 mb-4">
+          <p className="mb-4 text-sm text-zinc-400">
             Uploaded {dayjs(video.createdAt).fromNow()}
           </p>
           <div className="grid grid-cols-2 gap-4 text-sm">
