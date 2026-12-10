@@ -40,7 +40,6 @@ const VideoCard = ({ video, onDownload }: VideoCardProps) => {
       crop: "limit",
       format: "auto",
       quality: "auto:eco",
-      rawTransformations: ["c_limit,w_1920,h_1080/f_auto/q_auto:eco"],
     });
   }, []);
 
