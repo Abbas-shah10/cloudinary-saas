@@ -156,7 +156,7 @@
                 }
               },
               "userId": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -166,7 +166,7 @@
             "relations": {
               "user": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
                     "userId"
@@ -330,7 +330,7 @@
                 "userId": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false
+                  "nullable": true
                 }
               },
               "foreignKeys": [
@@ -378,7 +378,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "011f0b0b54b72e151ef911c9c7dd77e1022a33239864bfc9d624340d98237336"
+    "storageHash": "74eb79c47e120dc8fcbad05eb439f223640f60fe8e61e61a4c5b4e7ec5591724"
   },
   "execution": {
     "executionHash": "3df2b71c9f946dae6b1445f7df63ce7e75ce7bd2143f3dc856b28a8b7bcfe30c",
