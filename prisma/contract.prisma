@@ -1,5 +1,12 @@
 // use prisma-8
 
+model User {
+  id       String  @id @onCreate(uuid())
+  clerkId  String  @unique
+  username String?
+  email    String  @unique
+  videos   Video[]
+}
 
 model Video{
   id  String @id @onCreate(uuid())
@@ -11,4 +18,7 @@ model Video{
   duration Float
   createdAt DateTime @default(now())
   updatedAt DateTime @onUpdate(now())
+
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
