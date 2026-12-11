@@ -7,7 +7,7 @@ export default clerkMiddleware(async (auth, req) => {
   const { userId } = await auth();
   const currentUrl = new URL(req.url);
   const pathname = currentUrl.pathname;
-  await auth.protect();
+  
   const isPrivate = privateUrl.some((route) => pathname.startsWith(route));
 
   // Performance/UX optimization: Redirect logged-in users away from auth pages
