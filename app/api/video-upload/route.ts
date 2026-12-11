@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
-import { auth } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { db } from "@/prisma/db";
 
 // configuration
@@ -19,8 +19,9 @@ interface CloudinaryUploadResult {
 
 export async function POST(request: NextRequest) {
   const { userId } = await auth();
+  const user = await currentUser();
 
-  if (!userId) {
+  if (!userId || !user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 404 });
   }
 
@@ -68,6 +69,22 @@ export async function POST(request: NextRequest) {
       },
     );
 
+    const email = user.emailAddresses[0]?.emailAddress ?? "";
+    const username =
+      user.username || user.firstName || email.split("@")[0] || "User";
+
+    let dbUser = await db.orm.public.User.whereUnique({
+      clerkId: userId,
+    }).first();
+
+    if (!dbUser) {
+      dbUser = await db.orm.public.User.create({
+        clerkId: userId,
+        email: email,
+        username: username,
+      });
+    }
+
     const video = await db.orm.public.Video.create({
       title: title,
       description: description,
@@ -76,6 +93,7 @@ export async function POST(request: NextRequest) {
       compressedSize: result.bytes.toString(),
       duration: result.duration || 0,
       updatedAt: new Date(),
+      user: (u) => u.connect({ id: dbUser.id }),
     });
 
     return NextResponse.json(video);
